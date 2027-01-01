@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "holomathics-integrations"
-version = "0.1.0"
+version = "0.2.0"
 description = "Independent host integrations for HoloMathics research software"
 requires-python = ">=3.11,<3.14"
 dependencies = ["samanvaya @ git+https://github.com/Mircus/Samanvaya.git@5e52d33371a93d887af83e3f3573fddc387d4c1b"]
@@ -14,6 +14,7 @@ crewai = ["crewai==1.15.56"]
 
 [project.scripts]
 hm-demo = "holomathics_integrations.demo:main"
+hm-audit = "holomathics_integrations.inspect_log:main"
 
 [tool.setuptools]
 packages = ["holomathics_integrations"]

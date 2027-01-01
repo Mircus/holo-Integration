@@ -11,15 +11,17 @@ from samanvaya.models import utcnow
 _RESOURCES = {"weekly": "repo:reports/weekly", "payroll": "repo:private/payroll"}
 
 
-def make_reader(audit_path, fetch):
+def open_session(audit_path, fetch, *, quota=1):
     """Build one session. fetch receives exactly the authorized resource."""
+    if type(quota) is not int or quota < 1:
+        raise ValueError("quota must be a positive integer")
     owners = ("human:owner",)
     mandates = MandateBook(root_issuers=owners)
     mandates.issue(Mandate(
-        mandate_id="one-read", issuer=owners[0], holder="agent:analyst",
+        mandate_id="report-access", issuer=owners[0], holder="agent:analyst",
         actions=("read",), resource_scopes=("repo:reports",),
         purposes=("research",), allowed_effects=(Effect.READ,),
-        expires_at=utcnow() + timedelta(hours=1), max_uses=1,
+        expires_at=utcnow() + timedelta(hours=1), max_uses=quota,
     ))
     gateway = ConstitutionalGateway(
         ConstitutionalPolicy(mandates, ConstitutionConfig(owners)),
@@ -31,7 +33,7 @@ def make_reader(audit_path, fetch):
         if document not in _RESOURCES:
             return "UNKNOWN_DOCUMENT"
         resource = _RESOURCES[document]
-        intent = ActionIntent(str(uuid4()), "agent:analyst", "one-read",
+        intent = ActionIntent(str(uuid4()), "agent:analyst", "report-access",
                               "read", resource, "research", Effect.READ)
         receipt = gateway.execute(intent, lambda: fetch(resource))
         if not receipt.executed:
@@ -40,4 +42,13 @@ def make_reader(audit_path, fetch):
             return "FAILED"
         return f"READ: {receipt.result}"
 
-    return read_report
+    def revoke():
+        """Host only. Never expose this control to the report tool."""
+        mandates.revoke("report-access", by=owners[0])
+
+    return read_report, revoke
+
+
+def make_reader(audit_path, fetch):
+    """Original single-read convenience interface."""
+    return open_session(audit_path, fetch)[0]

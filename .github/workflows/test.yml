@@ -16,3 +16,5 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: hm-demo python
       - run: python integrations/crewai/flow.py
+      - run: python examples/sqlite_reviews.py --crewai
+      - run: python examples/sqlite_reviews.py --keep-access
