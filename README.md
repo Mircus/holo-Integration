@@ -1,3 +1,15 @@
+
+<p align="center">
+  <img src="assets/holo-Integration.png"
+       alt="holo-Integration — HoloMathics"
+       width="800">
+</p>
+
+
+
+
+
+
 # HoloMathics Integrations
 
 **Can an agent read the weekly report without getting access to payroll?**
