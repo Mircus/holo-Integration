@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="assets/holo-Integration.png"
+  <img src="assets/holo-int-logo.png"
        alt="holo-Int-logo.png"
        width="800">
 </p>
