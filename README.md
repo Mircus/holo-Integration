@@ -1,7 +1,7 @@
 
 <p align="center">
   <img src="assets/holo-Integration.png"
-       alt="holo-Integration — HoloMathics"
+       alt="holo-Int-logo.png"
        width="800">
 </p>
 
